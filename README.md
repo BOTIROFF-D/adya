@@ -3,6 +3,7 @@
 **Transaction isolation, implemented and convicted.** An MVCC engine with four isolation levels — including Cahill's SSI — and a dependency-graph checker that finds G0, G1a, G1b, G1c, G-single and G2-item in observed histories.
 
 [![CI](https://github.com/BOTIROFF-D/adya/actions/workflows/ci.yml/badge.svg)](https://github.com/BOTIROFF-D/adya/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/%40botiroff%2Fadya)](https://www.npmjs.com/package/@botiroff/adya)
 ![node](https://img.shields.io/badge/node-%E2%89%A518-blue)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
@@ -89,13 +90,19 @@ Appends are read-modify-write on the key's value, as `SET v = v || 'x'` would be
 ## Usage
 
 ```bash
+npm install @botiroff/adya
+```
+
+Or to work on it:
+
+```bash
 npm install
 npm test        # engine and checker
 npm run museum  # the ladder
 ```
 
 ```ts
-import { Store, checkHistory } from "adya";
+import { Store, checkHistory } from "@botiroff/adya";
 
 const store = new Store();
 store.begin("t1", "serializable");

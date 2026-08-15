@@ -1,5 +1,5 @@
 {
-  "name": "adya",
+  "name": "@botiroff/adya",
   "version": "0.1.0",
   "description": "Transaction isolation, implemented and convicted. An MVCC engine with four isolation levels including Cahill's SSI, and a dependency-graph checker that finds G0, G1a, G1b, G1c, G-single and G2-item in observed histories.",
   "keywords": [
@@ -25,6 +25,9 @@
   "bugs": "https://github.com/BOTIROFF-D/adya/issues",
   "type": "module",
   "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -51,6 +54,9 @@
     "museum": "vitest run museum",
     "prepare": "npm run build",
     "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+  },
+  "peerDependencies": {
+    "unflake": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
