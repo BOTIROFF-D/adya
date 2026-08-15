@@ -134,6 +134,10 @@ The phenomena and their numbering are [Adya's thesis](https://pmg.csail.mit.edu/
 
 Schedules are made reproducible by [unflake](https://github.com/BOTIROFF-D/unflake).
 
+## Who wrote this
+
+[Doniyor Botirov](https://dbit.one/en/founder), founder of [dbit.one](https://dbit.one/en). The reasoning behind this repository at length — what each isolation level actually admits, and why write skew is the expensive one: [Isolation levels: what your database actually admits](https://dbit.one/en/blog/transaction-isolation-levels-anomalies).
+
 ## License
 
 MIT
