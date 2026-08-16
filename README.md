@@ -124,7 +124,9 @@ The checker takes any history in its format, so it is not tied to this engine. P
 
 **Not a database.** No durability, no recovery, no indexes, no predicates, no garbage collection of old versions. It is an isolation engine and nothing else.
 
-**Passing is not proof.** Hundreds of seeds is hundreds of schedules from an astronomically larger space. It is a very good fuzz run, not a theorem. There are TLA+ specifications of SSI that prove things this cannot.
+**Passing is not proof.** Hundreds of seeds is hundreds of schedules from an astronomically larger space. It is a very good fuzz run, not a theorem.
+
+For the smallest instance the theorem is available: [pnueli](https://github.com/BOTIROFF-D/pnueli) model-checks the textbook write-skew scenario exhaustively. Under snapshot isolation the constraint is reachably false in five steps; with a rule that aborts a transaction whose snapshot has been overtaken it is unreachable across every state the model can produce. That is the same fact this repository finds at seed 25 of 300, stated without the seed.
 
 **The checker is sound, not complete, on cycles it reports as shortest.** It finds a shortest cycle through each component member, which is the shortest overall for the components these workloads produce, but exhaustive enumeration of every cycle is not attempted.
 
