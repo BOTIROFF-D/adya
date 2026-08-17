@@ -25,3 +25,31 @@ jobs:
       - run: npm test
       - run: npm run museum
       - run: npm run build
+
+  postgres:
+    # The checker pointed at a database somebody else wrote. Everything in the
+    # other job checks my engine with my checker, which is closed by
+    # construction; this is the part that can disagree with me.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: adya_check
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:postgres
+        env:
+          ADYA_PG: postgres://postgres:postgres@localhost:5432/adya_check

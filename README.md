@@ -36,6 +36,36 @@ The second direction is the one that matters. Soundness alone proves almost noth
 
 The last line matters too. `serializable` commits 51% of its transactions under a contended workload; an acquittal bought by aborting everything would be worthless, so the commit rate is asserted, not just reported.
 
+## Checked against a database somebody else wrote
+
+Everything below this section checks my engine with my checker. That is clean and completely closed: if both sides shared a misunderstanding, nothing here would notice.
+
+So the checker is pointed at PostgreSQL 18, whose behaviour is documented independently and whose answers are known before the run starts. Its `REPEATABLE READ` is snapshot isolation — the manual says so, and says write skew is possible there. Its `SERIALIZABLE` implements Cahill, Röhm and Fekete's SSI, the same algorithm [`mvcc.ts`](./src/store/mvcc.ts) implements.
+
+**The directed write-skew scenario.** Two transactions, each reading what the other is about to write:
+
+| PostgreSQL level | Outcome | Checker's verdict |
+| --- | --- | --- |
+| `READ COMMITTED` | both commit | **G2-item** `T2 —rw→ T1 —rw→ T2` |
+| `REPEATABLE READ` | both commit | **G2-item** — clean as snapshot isolation, violation as serializable |
+| `SERIALIZABLE` | one aborted | nothing |
+
+**A random sweep**, 25 rounds of three concurrent transactions each:
+
+| PostgreSQL level | Aborts | Anomalies found |
+| --- | --- | --- |
+| `READ COMMITTED` | 0 / 100 | **G-single × 24** |
+| `REPEATABLE READ` | 32 / 100 | none |
+| `SERIALIZABLE` | 32 / 100 | none |
+
+Read that table against [the ladder](#the-ladder) further down and it is the same shape. Read committed admits read skew and never aborts for isolation's sake. Repeatable read prevents read skew and pays for it in aborts, while still permitting write skew when the scenario is built for it. Serializable admits nothing and pays the same price.
+
+PostgreSQL reproduces the ladder, and it did not consult this repository to do so. That is the point: the checker got a known answer right, in both directions, on a system that does not care what I think — and anyone with a Postgres can run [`against-postgres/`](./against-postgres) and see the same thing.
+
+```bash
+npm run test:postgres     # ADYA_PG=postgres://... to point elsewhere
+```
+
 ## What the phenomena are
 
 From Adya §3, and used here by their own names so a reader can check this against the source rather than against my paraphrase.

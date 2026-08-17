@@ -23,6 +23,7 @@
   "include": [
     "src",
     "test",
-    "museum"
+    "museum",
+    "against-postgres"
   ]
 }

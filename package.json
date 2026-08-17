@@ -1,6 +1,6 @@
 {
   "name": "@botiroff/adya",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Transaction isolation, implemented and convicted. An MVCC engine with four isolation levels including Cahill's SSI, and a dependency-graph checker that finds G0, G1a, G1b, G1c, G-single and G2-item in observed histories.",
   "keywords": [
     "transactions",
@@ -53,13 +53,16 @@
     "test:watch": "vitest",
     "museum": "vitest run museum",
     "prepare": "npm run build",
-    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build",
+    "test:postgres": "vitest run against-postgres"
   },
   "peerDependencies": {
     "unflake": "^0.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "@types/pg": "^8.21.0",
+    "pg": "^8.23.0",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
     "unflake": "^0.3.0",
